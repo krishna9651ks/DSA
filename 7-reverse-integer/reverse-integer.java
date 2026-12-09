@@ -1,20 +1,19 @@
 class Solution {
     public int reverse(int x) {
         int rev = 0;
-        int rem = 0;
         while(x!=0){
-            rev = x%10;
+            int digit = x%10;
             x = x/10;
-            if(rem>Integer.MAX_VALUE/10 || rem == Integer.MAX_VALUE/10 && rev > 7){
+
+            if(rev>Integer.MAX_VALUE/10 || (rev == Integer.MAX_VALUE/10 && digit > 7)){
                 return 0;
             }
-             if(rem<Integer.MIN_VALUE/10 || rem == Integer.MIN_VALUE/10 && rev < -8){
+            if(rev < Integer.MIN_VALUE/10 || (rev == Integer.MIN_VALUE/10 && digit <-8)){
                 return 0;
             }
-            rem = (rem*10)+rev;
-            
+            rev = rev * 10 + digit;
         }
-        return rem;
+        return rev;
         
     }
 }
